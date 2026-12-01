@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRI SHAKTHI Hostel Campain — Your Hostel, Our Care ♡</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="main-wrapper">
+
+    <!-- Top App Navigation Bar -->
+    <header class="app-top-bar" id="appTopBar">
+      <div class="brand-identity">
+        <a href="javascript:void(0)" onclick="handleNavHome()" class="nav-circle-btn" id="btnNavHome" title="Home">
+          <span id="navIconSymbol">🏠</span>
+        </a>
+        <!-- College Logo Attached Near to the App Name -->
+        <img src="assets/srishakthi-logo.png" class="brand-college-logo" alt="Sri Shakthi Logo" onclick="handleNavHome()" title="SRI SHAKTHI Hostel Campain">
+        <div class="brand-titles">
+          <h1 class="brand-main-title" id="topBarMainTitle">SRI SHAKTHI Hostel Campain</h1>
+          <p class="brand-tagline" id="topBarTagline">Your Hostel, Our Care <span class="heart-doodle">♡</span></p>
+        </div>
+      </div>
+
+      <!-- Right Header Actions (App QR Code Button & User Session Strip) -->
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <!-- Dedicated App Access QR Code Button -->
+        <button type="button" class="btn-qr-header" id="btnHeaderQr" onclick="openQrModal()" title="Scan QR Code to Open on Mobile or Desktop">
+          <span class="qr-btn-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm11-2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4 0h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2zm-4 0h2v2h-2v-2zm4-4h2v2h-2v-2z"/>
+            </svg>
+          </span>
+          <span class="qr-btn-text">App QR</span>
+        </button>
+
+        <!-- User / Admin session status in header -->
+        <div class="user-status-strip" id="sessionHeaderStrip" style="display: none;">
+          <div class="user-badge-pill" onclick="openProfileModal()" title="Click to view &amp; edit profile details">
+            <div class="user-badge-avatar" id="hdrUserAvatar">U</div>
+            <div>
+              <span class="user-badge-text" id="hdrUserName">Hosteller</span>
+              <span style="font-size: 0.74rem; color: var(--amber-gold);" id="hdrUserRoom">Block A - 203</span>
+            </div>
+            <span class="user-badge-edit-hint">✏️ Edit</span>
+          </div>
+          <button class="btn-logout" onclick="handleLogout()" title="Logout">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- ======================================================================
+         SCREEN 1: AUTHENTICATION (REGISTER & LOGIN FOR BOTH USER & ADMIN)
+         DIRECT ENTRY LANDING SCREEN
+         ====================================================================== -->
+    <section id="screen-auth" class="screen-view active">
+      <div class="auth-container">
+        
+        <!-- Hostel Building / College Logo Banner -->
+        <div class="auth-hero-banner">
+          <div class="hostel-illustration-box">
+            <img src="assets/srishakthi-logo.png" alt="Sri Shakthi Logo" style="width: 76px; height: 76px; object-fit: contain;">
+          </div>
+          <div class="brand-college-motto">POWERING THE YOUTH • EMPOWERING THE NATION</div>
+          <h2 style="font-size: 1.75rem; font-weight: 800; color: var(--color-deep-green);">SRI SHAKTHI Hostel Campain</h2>
+          <p style="font-family: var(--font-serif); font-style: italic; color: var(--color-primary-green); margin-top: 2px;">
+            Your Hostel, Our Care <span class="heart-doodle">♡</span>
+          </p>
+        </div>
+
+        <!-- Role Selector Tabs: Hosteller vs Admin -->
+        <div class="auth-tabs-nav">
+          <button class="auth-tab-btn active" id="tabAuthStudent" onclick="switchAuthRole('student')">
+            👨‍🎓 Hosteller Portal
+          </button>
+          <button class="auth-tab-btn" id="tabAuthAdmin" onclick="switchAuthRole('admin')">
+            🛡️ Admin Panel
+          </button>
+        </div>
+
+
+        <!-- 1. HOSTELLER BOX (REGISTER & LOGIN TABS) -->
+        <div id="authStudentBox" class="auth-form-card">
+          <!-- Sub-mode toggle: Register vs Login -->
+          <div class="sub-auth-mode-tabs">
+            <button type="button" class="sub-mode-btn active" id="btnSubStudentReg" onclick="setStudentAuthMode('register')">
+              Register
+            </button>
+            <button type="button" class="sub-mode-btn" id="btnSubStudentLogin" onclick="setStudentAuthMode('login')">
+              Login
+            </button>
+          </div>
+
+          <h3 class="auth-form-title" id="studentAuthHeading">Hosteller Registration</h3>
+          <p class="auth-form-subtitle" id="studentAuthSub">Create your hosteller account with block &amp; room details</p>
+
+          <!-- Hosteller Registration Form -->
+          <form id="formStudentRegister" onsubmit="handleStudentRegisterSubmit(event)">
+            <!-- Name -->
+            <div class="pill-input-group">
+              <span class="input-icon">👤</span>
+              <input type="text" class="pill-input" id="regName" placeholder="Full Name (e.g. Kirubhakaran N)" required>
+            </div>
+
+            <!-- Email -->
+            <div class="pill-input-group">
+              <span class="input-icon">✉️</span>
+              <input type="email" class="pill-input" id="regEmail" placeholder="Email Address (e.g. name@gmail.com)" oninput="checkDuplicateRegistrationEmail('student')" required>
+            </div>
+
+            <!-- Real-time Duplicate Email Warning Banner -->
+            <div id="regEmailDuplicateWarning" style="display: none; background: #FEF2F2; border: 1.5px solid #EF4444; border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; font-size: 0.84rem; color: #B91C1C;">
+              <div style="font-weight: 800; display: flex; align-items: center; gap: 6px;">
+                <span>⚠️</span>
+                <span>This Email ID is already registered in app memory!</span>
+              </div>
+              <p style="margin: 4px 0 8px; font-size: 0.8rem; color: #7F1D1D;">
+                Once registered, an email ID cannot be registered again. Please log in with the password you registered earlier.
+              </p>
+              <button type="button" class="btn-action-small" onclick="switchToLoginWithRegisteredEmail('student')" style="background: #DC2626; color: #FFF; border: none; padding: 6px 16px; font-size: 0.8rem;">
+                ➔ Go to Login with this Email
+              </button>
+            </div>
+
+            <!-- Mobile -->
+            <div class="pill-input-group">
+              <span class="input-icon">📞</span>
+              <input type="tel" class="pill-input" id="regPhone" placeholder="Mobile Number (e.g. 9876543210)" required>
+            </div>
+
+            <!-- Password with View Password Toggle -->
+            <div class="pill-input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" class="pill-input" id="regPassword" placeholder="Create Password" required>
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regPassword', this)" title="View Password">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+
+            <!-- View Password Option in Words -->
+            <div class="view-pass-check-wrap">
+              <label class="view-pass-label">
+                <input type="checkbox" id="chkShowPassStudentReg" onchange="togglePasswordCheckbox('regPassword', this.checked)">
+                <span>View password in words</span>
+              </label>
+            </div>
+
+            <!-- Save Credentials Notice -->
+            <div style="font-size: 0.78rem; color: var(--color-secondary-green); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+              <span>💾</span>
+              <span><strong>Auto-Save:</strong> Once entered, your email &amp; password are saved by default in app memory for all future logins.</span>
+            </div>
+
+            <!-- Block Name in Text Format -->
+            <div class="pill-input-group">
+              <span class="input-icon">🏢</span>
+              <input type="text" class="pill-input" id="regBlock" placeholder="Hostel Block (e.g. A Block, Diamond Block)" required>
+            </div>
+
+            <!-- Room -->
+            <div class="pill-input-group">
+              <span class="input-icon">🚪</span>
+              <input type="text" class="pill-input" id="regRoom" placeholder="Room Number (e.g. 203)" required>
+            </div>
+
+            <button type="submit" class="btn-auth-submit">
+              Register Account ➔
+            </button>
+
+            <p style="text-align: center; margin-top: 14px; font-size: 0.88rem; color: var(--color-main-text);">
+              Already have an account? <a href="javascript:void(0)" onclick="setStudentAuthMode('login')" style="color: var(--color-primary-green); font-weight: 800; text-decoration: underline;">Login</a>
+            </p>
+          </form>
+
+          <!-- Hosteller Login Form -->
+          <form id="formStudentLogin" onsubmit="handleStudentLoginSubmit(event)" style="display: none;">
+            
+            <!-- Saved Resident Account in App Memory Banner -->
+            <div id="savedAccountBannerStudent" style="display: none; background: #ECFDF5; border: 1.5px solid #10B981; border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem; color: #065F46;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <div>
+                  <div style="font-weight: 800; font-size: 0.82rem;">💾 Saved in App Memory:</div>
+                  <div id="savedAccountEmailStudent" style="font-weight: 700; color: #047857; font-size: 0.9rem;">user@gmail.com</div>
+                </div>
+                <button type="button" class="btn-action-small" style="background: #059669; color: #FFF; border: none; padding: 4px 14px;" onclick="handleAutoFillSavedStudent()">
+                  ⚡ Quick Auto-Fill
+                </button>
+              </div>
+            </div>
+
+            <div class="pill-input-group">
+              <span class="input-icon">✉️</span>
+              <input type="email" class="pill-input" id="loginStudentEmail" placeholder="Registered Email ID (e.g. name@gmail.com)" required>
+            </div>
+
+            <div class="pill-input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" class="pill-input" id="loginStudentPass" placeholder="Password" required>
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginStudentPass', this)" title="View Password">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+
+            <!-- View Password Option in Words -->
+            <div class="view-pass-check-wrap">
+              <label class="view-pass-label">
+                <input type="checkbox" id="chkShowPassStudentLog" onchange="togglePasswordCheckbox('loginStudentPass', this.checked)">
+                <span>View password in words</span>
+              </label>
+            </div>
+
+            <!-- Save Credentials Checkbox (Checked by default) -->
+            <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; font-size: 0.82rem; color: var(--brown-muted);">
+              <input type="checkbox" id="chkSaveStudentCreds" checked style="accent-color: var(--amber-primary); width: 16px; height: 16px; cursor: pointer;">
+              <label for="chkSaveStudentCreds" style="cursor: pointer;"><strong>Save credentials in app memory (Default)</strong></label>
+            </div>
+
+            <!-- Forgot Password Option Placed Below Password Field -->
+            <div class="forgot-password-link-wrap">
+              <button type="button" class="btn-forgot-pass" onclick="openForgotPasswordModal('student')">
+                Forgot Password? Get on Gmail
+              </button>
+            </div>
+
+            <button type="submit" class="btn-auth-submit">
+              Login to Dashboard ➔
+            </button>
+
+            <p style="text-align: center; margin-top: 14px; font-size: 0.88rem; color: var(--color-main-text);">
+              Don't have an account? <a href="javascript:void(0)" onclick="setStudentAuthMode('register')" style="color: var(--color-primary-green); font-weight: 800; text-decoration: underline;">Register</a>
+            </p>
+          </form>
+
+          <!-- Card Footer Doodle from Template -->
+          <div class="card-footer-doodle">
+            <div class="heart-divider">
+              <span class="heart-icon-doodle">♡</span>
+            </div>
+            <p class="home-awaits-text">Welcome to Your Home Awaits</p>
+          </div>
+        </div>
+
+
+        <!-- 2. ADMIN BOX (REGISTER & LOGIN TABS) -->
+        <div id="authAdminBox" class="auth-form-card" style="display: none;">
+          <!-- Sub-mode toggle: Register vs Login -->
+          <div class="sub-auth-mode-tabs">
+            <button type="button" class="sub-mode-btn" id="btnSubAdminReg" onclick="setAdminAuthMode('register')">
+              Register
+            </button>
+            <button type="button" class="sub-mode-btn active" id="btnSubAdminLogin" onclick="setAdminAuthMode('login')">
+              Login
+            </button>
+          </div>
+
+          <h3 class="auth-form-title" id="adminAuthHeading">Admin Login</h3>
+          <p class="auth-form-subtitle" id="adminAuthSub">Sign in with your registered admin credentials</p>
+
+          <!-- Admin Login Form -->
+          <form id="formAdminLogin" onsubmit="handleAdminLoginSubmit(event)">
+            <!-- Saved Admin Account in App Memory Banner -->
+            <div id="savedAccountBannerAdmin" style="display: none; background: #ECFDF5; border: 1.5px solid #10B981; border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem; color: #065F46;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <div>
+                  <div style="font-weight: 800; font-size: 0.82rem;">💾 Saved Admin in App Memory:</div>
+                  <div id="savedAccountEmailAdmin" style="font-weight: 700; color: #047857; font-size: 0.9rem;">warden@gmail.com</div>
+                </div>
+                <button type="button" class="btn-action-small" style="background: #059669; color: #FFF; border: none; padding: 4px 14px;" onclick="handleAutoFillSavedAdmin()">
+                  ⚡ Quick Auto-Fill
+                </button>
+              </div>
+            </div>
+
+            <div class="pill-input-group">
+              <span class="input-icon">✉️</span>
+              <input type="email" class="pill-input" id="loginAdminEmail" placeholder="Admin Email Address" required>
+            </div>
+
+            <div class="pill-input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" class="pill-input" id="loginAdminPass" placeholder="Admin Password" required>
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginAdminPass', this)" title="View Password">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+
+            <!-- View Password Option in Words -->
+            <div class="view-pass-check-wrap">
+              <label class="view-pass-label">
+                <input type="checkbox" id="chkShowPassAdminLog" onchange="togglePasswordCheckbox('loginAdminPass', this.checked)">
+                <span>View password in words</span>
+              </label>
+            </div>
+
+            <!-- Save Credentials Checkbox (Checked by default) -->
+            <div style="display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; font-size: 0.82rem; color: var(--brown-muted);">
+              <input type="checkbox" id="chkSaveAdminCreds" checked style="accent-color: var(--amber-primary); width: 16px; height: 16px; cursor: pointer;">
+              <label for="chkSaveAdminCreds" style="cursor: pointer;"><strong>Save admin credentials in app memory (Default)</strong></label>
+            </div>
+
+            <!-- Forgot Password Option Placed Below Password Field -->
+            <div class="forgot-password-link-wrap">
+              <button type="button" class="btn-forgot-pass" onclick="openForgotPasswordModal('admin')">
+                Forgot Password? Get on Gmail
+              </button>
+            </div>
+
+            <button type="submit" class="btn-auth-submit">
+              Login to Admin Panel ➔
+            </button>
+
+            <p style="text-align: center; margin-top: 14px; font-size: 0.88rem; color: var(--color-main-text);">
+              Need an admin account? <a href="javascript:void(0)" onclick="setAdminAuthMode('register')" style="color: var(--color-primary-green); font-weight: 800; text-decoration: underline;">Register</a>
+            </p>
+          </form>
+
+          <!-- Admin Register Form -->
+          <form id="formAdminRegister" onsubmit="handleAdminRegisterSubmit(event)" style="display: none;">
+            <div class="pill-input-group">
+              <span class="input-icon">👤</span>
+              <input type="text" class="pill-input" id="regAdminName" placeholder="Admin Full Name (e.g. Dr. Rajesh Kumar)" required>
+            </div>
+
+            <div class="pill-input-group">
+              <span class="input-icon">✉️</span>
+              <input type="email" class="pill-input" id="regAdminEmail" placeholder="Official Email (e.g. warden@gmail.com)" oninput="checkDuplicateRegistrationEmail('admin')" required>
+            </div>
+
+            <!-- Real-time Duplicate Admin Email Warning -->
+            <div id="regAdminEmailDuplicateWarning" style="display: none; background: #FEF2F2; border: 1.5px solid #EF4444; border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; font-size: 0.84rem; color: #B91C1C;">
+              <div style="font-weight: 800; display: flex; align-items: center; gap: 6px;">
+                <span>⚠️</span>
+                <span>This Admin Email is already registered!</span>
+              </div>
+              <p style="margin: 4px 0 8px; font-size: 0.8rem; color: #7F1D1D;">
+                Please switch to Login to sign in with your official admin password.
+              </p>
+              <button type="button" class="btn-action-small" onclick="switchToLoginWithRegisteredEmail('admin')" style="background: #DC2626; color: #FFF; border: none; padding: 6px 16px; font-size: 0.8rem;">
+                ➔ Go to Admin Login with this Email
+              </button>
+            </div>
+
+            <div class="pill-input-group">
+              <span class="input-icon">📞</span>
+              <input type="tel" class="pill-input" id="regAdminPhone" placeholder="Mobile Number" required>
+            </div>
+
+            <div class="pill-input-group">
+              <span class="input-icon">🔒</span>
+              <input type="password" class="pill-input" id="regAdminPass" placeholder="Create Admin Password" required>
+              <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regAdminPass', this)" title="View Password">
+                <span class="eye-icon">👁️</span>
+              </button>
+            </div>
+
+            <!-- View Password Option in Words -->
+            <div class="view-pass-check-wrap">
+              <label class="view-pass-label">
+                <input type="checkbox" id="chkShowPassAdminReg" onchange="togglePasswordCheckbox('regAdminPass', this.checked)">
+                <span>View password in words</span>
+              </label>
+            </div>
+
+            <!-- Save Credentials Notice -->
+            <div style="font-size: 0.78rem; color: var(--amber-gold); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+              <span>💾</span>
+              <span><strong>Auto-Save:</strong> Admin credentials are saved by default in app memory for all future logins.</span>
+            </div>
+
+            <div class="pill-input-group">
+              <span class="input-icon">🏢</span>
+              <input type="text" class="pill-input" id="regAdminBlock" placeholder="Department (e.g. Chief Warden Office, Mess Supervisor)" required>
+            </div>
+
+            <button type="submit" class="btn-auth-submit">
+              Register Admin Account ➔
+            </button>
+
+            <p style="text-align: center; margin-top: 14px; font-size: 0.88rem; color: var(--color-main-text);">
+              Already registered as admin? <a href="javascript:void(0)" onclick="setAdminAuthMode('login')" style="color: var(--color-primary-green); font-weight: 800; text-decoration: underline;">Login</a>
+            </p>
+          </form>
+
+          <!-- Card Footer Doodle from Template -->
+          <div class="card-footer-doodle">
+            <div class="heart-divider">
+              <span class="heart-icon-doodle">♡</span>
+            </div>
+            <p class="home-awaits-text">Welcome to Your Home Awaits</p>
+          </div>
+        </div>
+
+        <p style="text-align: center; margin-top: 24px; font-family: var(--font-serif); font-style: italic; color: var(--brown-muted); font-size: 0.95rem;">
+          Welcome to Your Home Awaits — Where Comfort Feels Like Home ♡
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         SCREEN 2: HOSTELLER DASHBOARD (HOME SCREEN)
+         Using the EXACT 3D Illustration Icons from your templates!
+         ====================================================================== -->
+    <section id="screen-student-dashboard" class="screen-view" style="display: none;">
+      <!-- Welcome Headline -->
+      <div class="welcome-header-section">
+        <h2 class="welcome-title-main" id="dashWelcomeTitle">Welcome Back! ♡</h2>
+        <p class="welcome-tagline-sub">Smart Living, Happier Stay</p>
+      </div>
+
+      <!-- Newly Registered Hosteller Info Card -->
+      <div class="hosteller-profile-bar">
+        <div class="profile-meta-left">
+          <div class="profile-avatar-circle" id="dashAvatarInitial">K</div>
+          <div>
+            <h3 class="profile-name-text" id="dashStudentName">Kirubhakaran N</h3>
+            <div class="profile-badges">
+              <span class="pill-badge" id="dashStudentBlockRoom">🛏️ Block A - Room 203</span>
+              <span class="pill-badge" id="dashStudentPhone">📞 9876543210</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-action-small" onclick="showToast('Your details are verified and active', '👤')">
+          Verified Resident
+        </button>
+      </div>
+
+      <!-- 3 Main Interactive Portal Cards with EXACT 3D Icons -->
+      <div class="portal-cards-grid">
+        <!-- 1. FOOD -->
+        <div class="portal-card" onclick="goToScreen('student-food')">
+          <div class="portal-card-icon-box">
+            <img src="assets/food.png" alt="Food Cloche" onerror="this.outerHTML='<span style=\'font-size:2.5rem;\'>🍲</span>'">
+          </div>
+          <div class="portal-card-info">
+            <h3 class="portal-card-heading">Food</h3>
+            <p class="portal-card-sub">Good Food, Good Mood</p>
+          </div>
+          <div class="portal-arrow-circle">›</div>
+        </div>
+
+        <!-- 2. ANNOUNCEMENT -->
+        <div class="portal-card" onclick="goToScreen('student-announcements')" style="position: relative;">
+          <!-- Real-Time Notification Badge for Unread Announcements -->
+          <span class="portal-badge-notif" id="badgeAncCount" style="display: none;">0</span>
+          <div class="portal-card-icon-box">
+            <img src="assets/announcement.png" alt="Announcements Checklist & Bell" onerror="this.outerHTML='<span style=\'font-size:2.5rem;\'>📢</span>'">
+          </div>
+          <div class="portal-card-info">
+            <h3 class="portal-card-heading">Announcement</h3>
+            <p class="portal-card-sub">Stay Informed, Stay Ahead</p>
+          </div>
+          <div class="portal-arrow-circle">›</div>
+        </div>
+
+        <!-- 3. ENQUIRY -->
+        <div class="portal-card" onclick="goToScreen('student-inquiry')" style="position: relative;">
+          <!-- Real-Time Notification Badge for Admin Replies -->
+          <span class="portal-badge-notif" id="badgeInqCount" style="display: none;">0</span>
+          <div class="portal-card-icon-box">
+            <img src="assets/enquiry.png" alt="Enquiry Speaker & Question Bubbles" onerror="this.outerHTML='<span style=\'font-size:2.5rem;\'>🎧</span>'">
+          </div>
+          <div class="portal-card-info">
+            <h3 class="portal-card-heading">Enquiry</h3>
+            <p class="portal-card-sub">Ask. Get Help.</p>
+          </div>
+          <div class="portal-arrow-circle">›</div>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: auto; padding-top: 20px; font-family: var(--font-serif); font-style: italic; color: var(--brown-muted); font-size: 0.92rem;">
+        Welcome to Your Home Awaits — Where Comfort Feels Like Home ♡
+      </p>
+    </section>
+
+
+    <!-- ======================================================================
+         SCREEN 3: FOOD SECTION (HOSTELLER)
+         ====================================================================== -->
+    <section id="screen-student-food" class="screen-view" style="display: none;">
+      <div class="welcome-header-section">
+        <h2 class="welcome-title-main">Food</h2>
+        <p class="welcome-tagline-sub">Good Food, Good Mood</p>
+      </div>
+
+      <!-- Food Subpage Entry: Today Menu vs My Meal Portion -->
+      <div class="food-subpage-grid" id="foodHubSelectionGrid">
+        <div class="food-portal-box" onclick="showFoodSubview('menu')">
+          <img src="images/today_menu_thali_icon.png" class="food-preview-thumb" alt="Today Menu" onerror="this.outerHTML='<span style=\'font-size:3rem;\'>🍱</span>'">
+          <div style="flex: 1;">
+            <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--brown-deep);">Today Menu</h3>
+            <p style="font-size: 0.88rem; color: var(--brown-muted); margin-top: 4px;">Check what’s on the menu today!</p>
+          </div>
+          <div class="portal-arrow-circle">›</div>
+        </div>
+
+        <div class="food-portal-box" onclick="showFoodSubview('portion')">
+          <img src="images/my_meal_portion_tray_icon.png" class="food-preview-thumb" alt="My Meal Portion" onerror="this.outerHTML='<span style=\'font-size:3rem;\'>🍽️</span>'">
+          <div style="flex: 1;">
+            <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--brown-deep);">My Meal Portion</h3>
+            <p style="font-size: 0.88rem; color: var(--brown-muted); margin-top: 4px;">Alter &amp; enter your daily food requirements</p>
+          </div>
+          <div class="portal-arrow-circle">›</div>
+        </div>
+      </div>
+
+      <!-- 1. TODAY'S MENU VIEW (OPENS ONLY AFTER CLICKING TODAY MENU) -->
+      <div id="subviewFoodMenu" style="display: none;">
+        <button type="button" class="btn-back-meals" onclick="backToFoodHub()">
+          ← Back to Food Options
+        </button>
+
+        <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--color-deep-green); margin: 10px 0 14px;">
+          Today's Menu (Good Food, Good Mood)
+        </h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 22px;">
+          
+          <!-- Breakfast Card -->
+          <div class="meal-category-card menu-display-only">
+            <div class="meal-card-illus-wrap">
+              <svg width="76" height="54" viewBox="0 0 84 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 8L14 12L18 14L14 16L12 20L10 16L6 14L10 12L12 8Z" fill="#22C55E"/>
+                <circle cx="21" cy="7" r="2" fill="#86EFAC"/>
+                <path d="M16 36C16 47 24 53 37 53C50 53 58 47 58 36H16Z" fill="#3B82F6"/>
+                <ellipse cx="37" cy="36" rx="21" ry="5.5" fill="#DBEAFE"/>
+                <circle cx="27" cy="36" r="3.5" fill="#F59E0B"/>
+                <circle cx="34" cy="37" r="3.5" fill="#D97706"/>
+                <circle cx="41" cy="35" r="3.8" fill="#FBBF24"/>
+                <circle cx="31" cy="34" r="3" fill="#EF4444"/>
+                <circle cx="43" cy="33" r="2.8" fill="#3B82F6"/>
+                <path d="M46 34L56 18C57 16 59 16 60 17C61 18 61 20 59 21L49 37" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round"/>
+                <rect x="60" y="22" width="16" height="28" rx="3" fill="#FED7AA"/>
+                <rect x="62" y="26" width="12" height="22" rx="2" fill="#F97316"/>
+                <path d="M68 16L68 28" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4 class="meal-card-title">Breakfast</h4>
+            <p class="meal-card-subtitle">Start your day healthy</p>
+            <p style="font-size: 0.92rem; color: #164B2C; line-height: 1.45; margin-bottom: 12px;" id="stdDailyMenuMorning">
+              <strong>Idly, Sambar, Coconut Chutney</strong>, Hot Filter Coffee
+            </p>
+            <div class="meal-card-divider"></div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: #64748B; padding-top: 4px;">
+              Nutritious &amp; Delicious Choices
+            </div>
+          </div>
+
+          <!-- Lunch Card -->
+          <div class="meal-category-card menu-display-only">
+            <div class="meal-card-illus-wrap">
+              <svg width="76" height="54" viewBox="0 0 84 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 8L14 12L18 14L14 16L12 20L10 16L6 14L10 12L12 8Z" fill="#22C55E"/>
+                <circle cx="21" cy="7" r="2" fill="#86EFAC"/>
+                <ellipse cx="45" cy="40" rx="31" ry="14" fill="#FFFFFF" stroke="#CDE5BE" stroke-width="2"/>
+                <ellipse cx="45" cy="40" rx="27" ry="11" fill="#F8FAFC"/>
+                <path d="M28 40C28 29 35 24 45 24C55 24 62 29 62 40H28Z" fill="#FFFFFF"/>
+                <ellipse cx="45" cy="40" rx="17" ry="5" fill="#F1F5F9"/>
+                <path d="M45 24C43 20 47 18 49 20C47 22 45 24 45 24Z" fill="#16A34A"/>
+                <ellipse cx="27" cy="33" rx="12" ry="7" fill="#CA8A04" stroke="#A16207" stroke-width="1.5"/>
+                <ellipse cx="27" cy="32" rx="10" ry="5.5" fill="#EAB308"/>
+                <circle cx="56" cy="38" r="4" fill="#22C55E"/>
+                <circle cx="62" cy="36" r="3.5" fill="#EF4444"/>
+                <circle cx="58" cy="33" r="3" fill="#F97316"/>
+              </svg>
+            </div>
+            <h4 class="meal-card-title">Lunch</h4>
+            <p class="meal-card-subtitle">Fuel your afternoon</p>
+            <p style="font-size: 0.92rem; color: #164B2C; line-height: 1.45; margin-bottom: 12px;" id="stdDailyMenuAfternoon">
+              <strong>Steamed Rice, Sambar, Poriyal</strong>, Rasam, Curd
+            </p>
+            <div class="meal-card-divider"></div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: #64748B; padding-top: 4px;">
+              Wholesome &amp; Balanced Meals
+            </div>
+          </div>
+
+          <!-- Dinner Card -->
+          <div class="meal-category-card menu-display-only">
+            <div class="meal-card-illus-wrap">
+              <svg width="76" height="54" viewBox="0 0 84 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 7C23 10 20 15 20 21C20 29 26 35 34 35C36.5 35 38.8 34.3 40.8 33.2C33.8 33.8 28.5 27.5 29.5 20.2C30 16.5 32 13.5 35 11.5C32.8 8.5 30.5 7.5 28 7Z" fill="#F59E0B"/>
+                <path d="M42 11L43 13L45 14L43 15L42 17L41 15L39 14L41 13L42 11Z" fill="#FBBF24"/>
+                <circle cx="48" cy="18" r="1.8" fill="#FCD34D"/>
+                <ellipse cx="46" cy="42" rx="28" ry="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+                <ellipse cx="46" cy="41" rx="25" ry="9.5" fill="#F1F5F9"/>
+                <ellipse cx="46" cy="40" rx="20" ry="7" fill="#0284C7"/>
+                <circle cx="40" cy="38" r="3.2" fill="#F59E0B"/>
+                <circle cx="46" cy="39" r="3.2" fill="#10B981"/>
+                <circle cx="52" cy="38" r="3.2" fill="#EF4444"/>
+              </svg>
+            </div>
+            <h4 class="meal-card-title">Dinner</h4>
+            <p class="meal-card-subtitle">End your day well</p>
+            <p style="font-size: 0.92rem; color: #164B2C; line-height: 1.45; margin-bottom: 12px;" id="stdDailyMenuNight">
+              <strong>Chapati, Vegetable Kurma</strong>, Jeera Rice, Dal Fry
+            </p>
+            <div class="meal-card-divider"></div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: #64748B; padding-top: 4px;">
+              Light &amp; Healthy Options
+            </div>
+          </div>
+
+        </div>
+
+        <button class="btn-submit-portion" onclick="showFoodSubview('portion')">
+          Enter My Meal Portion Requirements Now ➔
+        </button>
+      </div>
+
+      <!-- 2. MY MEAL PORTION VIEW (ALTER DAILY FOOD: + / - FOR CHAPATIS) -->
+      <!-- OPENS ONLY AFTER CLICKING MY MEAL PORTION ICON -->
+      <div id="subviewFoodPortion" style="display: none;">
+        <button type="button" class="btn-back-meals" onclick="backToFoodHub()">
+          ← Back to Food Options
+        </button>
+
+        <div class="portion-stage-wrapper">
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--brown-deep); margin-bottom: 4px;">
+            My Meal Portion
+          </h3>
+          <p style="font-size: 0.88rem; color: var(--brown-muted); margin-bottom: 18px;">
+            Choose your meal portions for the day. Add (+) or minus (-) chapatis and select your portions.
+          </p>
+
+          <!-- Meals Required Selector (Veg / Non-Veg) -->
+          <div class="user-diet-choice-strip">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 1.25rem;">🍴</span>
+              <strong style="font-size: 0.92rem; color: var(--color-deep-green);">Meals Required:</strong>
+            </div>
+            <div class="diet-radio-pills">
+              <label class="diet-radio-btn active" id="lblDietVeg">
+                <input type="radio" name="userDietPref" value="Veg" checked onchange="setUserDietPreference('Veg')">
+                <span>Veg</span>
+              </label>
+              <label class="diet-radio-btn" id="lblDietNonVeg">
+                <input type="radio" name="userDietPref" value="Non-Veg" onchange="setUserDietPreference('Non-Veg')">
+                <span>Non-Veg</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Session Tabs: Morning, Afternoon, Night -->
+          <div class="portion-session-tabs">
+            <button class="p-tab-btn" id="tabSesMorning" onclick="switchPortionSession('morning')">
+              <span style="font-size: 1.3rem;">🌅</span>
+              <span>Morning</span>
+              <span style="font-size: 0.72rem; opacity: 0.8;">Breakfast</span>
+            </button>
+            <button class="p-tab-btn" id="tabSesAfternoon" onclick="switchPortionSession('afternoon')">
+              <span style="font-size: 1.3rem;">☀️</span>
+              <span>Afternoon</span>
+              <span style="font-size: 0.72rem; opacity: 0.8;">Lunch</span>
+            </button>
+            <button class="p-tab-btn active" id="tabSesNight" onclick="switchPortionSession('night')">
+              <span style="font-size: 1.3rem;">🌙</span>
+              <span>Night</span>
+              <span style="font-size: 0.72rem; opacity: 0.8;">Dinner</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Items Container -->
+          <div id="userPortionItemsList">
+            <!-- Rendered by JS -->
+          </div>
+
+          <button class="btn-submit-portion" onclick="handleSaveCurrentPortion()">
+            💾 Save &amp; Submit Meal Portion for Today
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         SCREEN 4: ENQUIRY SECTION (HOSTELLER)
+         ====================================================================== -->
+    <section id="screen-student-inquiry" class="screen-view" style="display: none;">
+      <div class="welcome-header-section header-with-right-history">
+        <div class="welcome-header-center-titles">
+          <h2 class="welcome-title-main">Enquiry</h2>
+          <p class="welcome-tagline-sub">Ask. Get Help.</p>
+        </div>
+        <button type="button" class="btn-history-right-end" onclick="openEnquiriesHistoryPage()" title="View Enquiry History (Older than 1 week)">
+          <span class="history-btn-icon">🕒</span>
+          <span class="history-btn-badge">History</span>
+        </button>
+      </div>
+
+      <!-- 5 Categories Grid -->
+      <div class="inquiry-grid">
+        <div class="inquiry-tile" onclick="openQueryCategoryForm('Electrical')">
+          <div class="inquiry-tile-icon">💡</div>
+          <h4 class="inquiry-tile-title">Electrical</h4>
+        </div>
+
+        <div class="inquiry-tile" onclick="openQueryCategoryForm('Plumbing')">
+          <div class="inquiry-tile-icon">🔧</div>
+          <h4 class="inquiry-tile-title">Plumbing</h4>
+        </div>
+
+        <div class="inquiry-tile" onclick="openQueryCategoryForm('Furniture')">
+          <div class="inquiry-tile-icon">🛏️</div>
+          <h4 class="inquiry-tile-title">Furniture</h4>
+        </div>
+
+        <div class="inquiry-tile" onclick="openQueryCategoryForm('Deep Clean')">
+          <div class="inquiry-tile-icon">🧹</div>
+          <h4 class="inquiry-tile-title">Deep Clean</h4>
+        </div>
+
+        <div class="inquiry-tile" onclick="openQueryCategoryForm('Pest Control')">
+          <div class="inquiry-tile-icon">🧴</div>
+          <h4 class="inquiry-tile-title">Pest Control</h4>
+        </div>
+      </div>
+
+      <!-- Query Form Stage -->
+      <div id="queryFormWrapper" class="portion-stage-wrapper" style="display: none;">
+        <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--brown-deep); margin-bottom: 4px;" id="qFormTitle">
+          Raise a Query
+        </h3>
+        <p style="font-size: 0.86rem; color: var(--brown-muted); margin-bottom: 16px;">
+          Your block and room details are already entered and attached automatically to the Admin.
+        </p>
+
+        <form id="formSubmitQuery" onsubmit="handleQueryFormSubmit(event)">
+          <div style="background: #FFF8EE; border: 1.5px solid var(--brown-border); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 16px; font-size: 0.88rem;">
+            <strong>Attached Student Profile:</strong>
+            <span id="qAttachedInfo" style="color: var(--amber-gold); font-weight: 700; margin-left: 6px;">Kirubhakaran N (Block A - Room 203)</span>
+          </div>
+
+          <div class="pill-input-group">
+            <span class="input-icon">⚙️</span>
+            <select class="pill-input" id="qProblemTypeSelect" required style="cursor: pointer;">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <textarea id="qProblemDesc" style="width: 100%; min-height: 100px; border-radius: var(--radius-md); border: 1.5px solid var(--brown-border); padding: 12px 16px; font-family: var(--font-sans); font-size: 0.92rem; outline: none;" placeholder="Please specify your issue in detail..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-auth-submit" style="margin-top: 0;">
+            🚀 Submit Query to Admin
+          </button>
+        </form>
+      </div>
+
+      <!-- Request History Toggle & Feed -->
+      <div style="margin-top: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--brown-deep);">
+            🕒 My Request History
+          </h3>
+          <span style="font-size: 0.82rem; color: var(--brown-muted);">Track Admin replies</span>
+        </div>
+
+        <div id="studentQueryHistoryFeed">
+          <!-- Rendered by JS: active queries from last 7 days -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4-H: ENQUIRY HISTORY SECTION (HOSTELLER - >1 WEEK OLD)
+         ====================================================================== -->
+    <section id="screen-student-enquiries-history" class="screen-view" style="display: none;">
+      <div style="margin-bottom: 18px;">
+        <button type="button" class="btn-back-meals" onclick="closeEnquiriesHistoryPage()">
+          <span>←</span> Back to Active Enquiries
+        </button>
+      </div>
+
+      <div class="welcome-header-section">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <span style="font-size: 1.8rem;">🕒</span>
+          <h2 class="welcome-title-main" style="margin: 0;">Enquiry History</h2>
+        </div>
+        <p class="welcome-tagline-sub">Archive of maintenance &amp; service requests older than 1 week</p>
+      </div>
+
+      <div id="studentEnquiriesHistoryFeed">
+        <!-- Rendered by JS: enquiries older than 1 week -->
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         SCREEN 5: ANNOUNCEMENT SECTION (HOSTELLER)
+         ====================================================================== -->
+    <section id="screen-student-announcements" class="screen-view" style="display: none;">
+      <div class="welcome-header-section header-with-right-history">
+        <div class="welcome-header-center-titles">
+          <h2 class="welcome-title-main">Announcements</h2>
+          <p class="welcome-tagline-sub">Stay Informed, Stay Prepared!</p>
+        </div>
+        <button type="button" class="btn-history-right-end" onclick="openAnnouncementsHistoryPage()" title="View Announcement History (Older than 1 week)">
+          <span class="history-btn-icon">📜</span>
+          <span class="history-btn-badge">History</span>
+        </button>
+      </div>
+
+      <div id="studentAnnouncementsFeed">
+        <!-- Rendered by JS: Active announcements (within last 7 days) -->
+      </div>
+
+      <div style="background: #FFFDF9; border: 1.5px solid var(--brown-border); border-radius: var(--radius-lg); padding: 18px; margin-top: 24px;">
+        <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--brown-deep); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+          📞 Contact Us
+        </h4>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+          <div style="background: #FFF; border: 1px solid var(--brown-border); border-radius: var(--radius-md); padding: 12px; display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 1.5rem;">👨‍💼</span>
+            <div>
+              <div style="font-size: 0.82rem; font-weight: 800; color: var(--brown-deep);">Chief Warden Office</div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--amber-gold);">+91 98765 43210</div>
+            </div>
+          </div>
+          <div style="background: #FFF; border: 1px solid var(--brown-border); border-radius: var(--radius-md); padding: 12px; display: flex; align-items: center; gap: 10px;">
+            <span style="font-size: 1.5rem;">🏥</span>
+            <div>
+              <div style="font-size: 0.82rem; font-weight: 800; color: var(--brown-deep);">Medical Care Centre</div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--amber-gold);">+91 98765 43211</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 5-H: ANNOUNCEMENT HISTORY SECTION (HOSTELLER - >1 WEEK OLD)
+         ====================================================================== -->
+    <section id="screen-student-announcements-history" class="screen-view" style="display: none;">
+      <div style="margin-bottom: 18px;">
+        <button type="button" class="btn-back-meals" onclick="closeAnnouncementsHistoryPage()">
+          <span>←</span> Back to Active Announcements
+        </button>
+      </div>
+
+      <div class="welcome-header-section">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <span style="font-size: 1.8rem;">📜</span>
+          <h2 class="welcome-title-main" style="margin: 0;">Announcement History</h2>
+        </div>
+        <p class="welcome-tagline-sub">Archive of circulars &amp; official alerts older than 1 week</p>
+      </div>
+
+      <div id="studentAnnouncementsHistoryFeed">
+        <!-- Rendered by JS: announcements older than 1 week -->
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         SCREEN 6: ADMIN DASHBOARD
+         NEAT, SEGREGATED 3-COLUMN FOOD ARCHITECTURE (BREAKFAST, LUNCH, DINNER)
+         + DYNAMIC TOP BOX CREATOR
+         ====================================================================== -->
+    <section id="screen-admin-dashboard" class="screen-view" style="display: none;">
+      
+      <!-- Admin Top Banner -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 style="font-size: 1.6rem; font-weight: 800; color: var(--brown-deep);">🛡️ Admin Control Panel</h2>
+          <p style="font-size: 0.85rem; color: var(--brown-muted);" id="admProfileDisplay">
+            Logged in as Warden
+          </p>
+        </div>
+        <button class="btn-action-small" onclick="handleSimulateStudents()">
+          ⚡ Quick Demo: +10 Hostelers Submissions
+        </button>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="admin-tabs-bar">
+        <button class="adm-tab-btn active" id="admNavFood" onclick="switchAdminSection('food')">
+          🍲 Food Management (Breakfast, Lunch, Dinner)
+        </button>
+        <button class="adm-tab-btn" id="admNavQueries" onclick="switchAdminSection('queries')">
+          📬 Student Queries &amp; Replies
+        </button>
+        <button class="adm-tab-btn" id="admNavAnnounce" onclick="switchAdminSection('announce')">
+          📢 Post Announcement
+        </button>
+      </div>
+
+      <!-- --------------------------------------------------------------------
+           ADMIN TAB 1: 3-CATEGORY SEGREGATED FOOD ARCHITECTURE
+           Breakfast, Lunch, Dinner in order + Dedicated Meal Views + '+' Button
+           -------------------------------------------------------------------- -->
+      <div id="admSecFood" class="admin-subpage active">
+        
+        <!-- ==================== VIEW A: 3 MEAL CATEGORIES OVERVIEW ==================== -->
+        <div id="admFoodOverviewView">
+
+          <!-- Section Heading -->
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--brown-deep);">
+              🍽️ Food Categories (Breakfast, Lunch &amp; Dinner)
+            </h3>
+            <p style="font-size: 0.85rem; color: var(--brown-muted);">
+              Click any category card to open its dedicated page, view hosteler portion requirements, and upload new boxes using the bottom-left + button.
+            </p>
+          </div>
+
+          <!-- The 3 Segregated Category Cards in Order (Exact Match of Reference Image) -->
+          <div class="admin-meal-categories-grid">
+            
+            <!-- Category 1: Breakfast -->
+            <div class="meal-category-card" onclick="openAdminMealDetail('morning')" title="Manage Breakfast & Add Boxes">
+              <div class="meal-card-illus-wrap">
+                <svg width="84" height="60" viewBox="0 0 84 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Green Sparkles -->
+                  <path d="M12 8L14 12L18 14L14 16L12 20L10 16L6 14L10 12L12 8Z" fill="#22C55E"/>
+                  <circle cx="21" cy="7" r="2" fill="#86EFAC"/>
+                  <!-- Cereal Bowl with Spoon -->
+                  <path d="M16 36C16 47 24 53 37 53C50 53 58 47 58 36H16Z" fill="url(#bfBowlGrad)"/>
+                  <ellipse cx="37" cy="36" rx="21" ry="5.5" fill="#DBEAFE"/>
+                  <!-- Berries and Cereal in bowl -->
+                  <circle cx="27" cy="36" r="3.5" fill="#F59E0B"/>
+                  <circle cx="34" cy="37" r="3.5" fill="#D97706"/>
+                  <circle cx="41" cy="35" r="3.8" fill="#FBBF24"/>
+                  <circle cx="47" cy="37" r="3.5" fill="#F59E0B"/>
+                  <circle cx="31" cy="34" r="3" fill="#EF4444"/>
+                  <circle cx="43" cy="33" r="2.8" fill="#3B82F6"/>
+                  <circle cx="37" cy="32" r="2.5" fill="#1E3A8A"/>
+                  <path d="M46 34L56 18C57 16 59 16 60 17C61 18 61 20 59 21L49 37" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round"/>
+                  <!-- Glass of Orange Juice with Straw -->
+                  <rect x="60" y="22" width="16" height="28" rx="3" fill="#FED7AA"/>
+                  <rect x="62" y="26" width="12" height="22" rx="2" fill="url(#bfJuiceGrad)"/>
+                  <path d="M68 16L68 28" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="bfBowlGrad" x1="16" y1="36" x2="58" y2="53" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#3B82F6"/>
+                      <stop offset="1" stop-color="#1D4ED8"/>
+                    </linearGradient>
+                    <linearGradient id="bfJuiceGrad" x1="62" y1="26" x2="74" y2="48" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F97316"/>
+                      <stop offset="1" stop-color="#EA580C"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <h4 class="meal-card-title">Breakfast</h4>
+              <p class="meal-card-subtitle">Start your day healthy</p>
+              <div class="meal-card-divider"></div>
+              <div class="meal-card-action-btn">
+                <span>Nutritious &amp; Delicious Choices</span>
+                <span class="meal-card-arrow">➔</span>
+              </div>
+            </div>
+
+            <!-- Category 2: Lunch -->
+            <div class="meal-category-card" onclick="openAdminMealDetail('afternoon')" title="Manage Lunch & Add Boxes">
+              <div class="meal-card-illus-wrap">
+                <svg width="84" height="60" viewBox="0 0 84 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Green Sparkles -->
+                  <path d="M12 8L14 12L18 14L14 16L12 20L10 16L6 14L10 12L12 8Z" fill="#22C55E"/>
+                  <circle cx="21" cy="7" r="2" fill="#86EFAC"/>
+                  <!-- Lunch Plate -->
+                  <ellipse cx="45" cy="40" rx="31" ry="14" fill="#FFFFFF" stroke="#CDE5BE" stroke-width="2"/>
+                  <ellipse cx="45" cy="40" rx="27" ry="11" fill="#F8FAFC"/>
+                  <!-- Rice Mound -->
+                  <path d="M28 40C28 29 35 24 45 24C55 24 62 29 62 40H28Z" fill="#FFFFFF"/>
+                  <ellipse cx="45" cy="40" rx="17" ry="5" fill="#F1F5F9"/>
+                  <!-- Mint leaf garnish -->
+                  <path d="M45 24C43 20 47 18 49 20C47 22 45 24 45 24Z" fill="#16A34A"/>
+                  <!-- Curry / Sambar Bowl -->
+                  <ellipse cx="27" cy="33" rx="12" ry="7" fill="#CA8A04" stroke="#A16207" stroke-width="1.5"/>
+                  <ellipse cx="27" cy="32" rx="10" ry="5.5" fill="#EAB308"/>
+                  <!-- Fresh Salad / Sliced Veggies -->
+                  <circle cx="56" cy="38" r="4" fill="#22C55E"/>
+                  <circle cx="62" cy="36" r="3.5" fill="#EF4444"/>
+                  <circle cx="58" cy="33" r="3" fill="#F97316"/>
+                </svg>
+              </div>
+              <h4 class="meal-card-title">Lunch</h4>
+              <p class="meal-card-subtitle">Fuel your afternoon</p>
+              <div class="meal-card-divider"></div>
+              <div class="meal-card-action-btn">
+                <span>Wholesome &amp; Balanced Meals</span>
+                <span class="meal-card-arrow">➔</span>
+              </div>
+            </div>
+
+            <!-- Category 3: Dinner -->
+            <div class="meal-category-card" onclick="openAdminMealDetail('night')" title="Manage Dinner & Add Boxes">
+              <div class="meal-card-illus-wrap">
+                <svg width="84" height="60" viewBox="0 0 84 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Golden Crescent Moon & Stars -->
+                  <path d="M28 7C23 10 20 15 20 21C20 29 26 35 34 35C36.5 35 38.8 34.3 40.8 33.2C33.8 33.8 28.5 27.5 29.5 20.2C30 16.5 32 13.5 35 11.5C32.8 8.5 30.5 7.5 28 7Z" fill="#F59E0B"/>
+                  <path d="M42 11L43 13L45 14L43 15L42 17L41 15L39 14L41 13L42 11Z" fill="#FBBF24"/>
+                  <circle cx="48" cy="18" r="1.8" fill="#FCD34D"/>
+                  <!-- Dinner Plate Base -->
+                  <ellipse cx="46" cy="42" rx="28" ry="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+                  <ellipse cx="46" cy="41" rx="25" ry="9.5" fill="#F1F5F9"/>
+                  <!-- Warm Wholesome Dinner Dish -->
+                  <ellipse cx="46" cy="40" rx="20" ry="7" fill="#0284C7"/>
+                  <ellipse cx="46" cy="39" rx="18" ry="5.5" fill="#0EA5E9"/>
+                  <circle cx="40" cy="38" r="3.2" fill="#F59E0B"/>
+                  <circle cx="46" cy="39" r="3.2" fill="#10B981"/>
+                  <circle cx="52" cy="38" r="3.2" fill="#EF4444"/>
+                </svg>
+              </div>
+              <h4 class="meal-card-title">Dinner</h4>
+              <p class="meal-card-subtitle">End your day well</p>
+              <div class="meal-card-divider"></div>
+              <div class="meal-card-action-btn">
+                <span>Light &amp; Healthy Options</span>
+                <span class="meal-card-arrow">➔</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Overall Collective Food Sum Bar (Grand Total Chapatis REMOVED, Only Hostelers Submitted kept) -->
+          <div class="overall-collective-food-card">
+            <div class="overall-collective-info">
+              <div class="overall-collective-badge">⏱️ 24h Daily Reset Cycle</div>
+              <h4 class="overall-collective-title">Overall Food Submissions Today</h4>
+              <p class="overall-collective-sub">
+                Total hosteler food requirement submissions entered for today across all meal categories.
+              </p>
+            </div>
+            <div class="overall-hosteler-stat-box">
+              <div class="stat-icon-wrap">👥</div>
+              <div style="text-align: right;">
+                <span class="stat-caption">Total Hostelers Submitted</span>
+                <div class="stat-number" id="grandTotalStudentsDisplay">0</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Hosteler Submission Roster Section (EXACT MATCH of Image 2) -->
+          <div class="roster-entry-card" onclick="openAdminRosterPage()" title="Click to view complete hosteler submission roster">
+            <div class="roster-entry-icon-wrap">
+              <span class="roster-entry-doc-icon">📋</span>
+            </div>
+            <div class="roster-entry-info">
+              <h3 class="roster-entry-title">Individual Hosteler Submission Roster</h3>
+              <p class="roster-entry-subtitle">Click to view complete roster details.</p>
+            </div>
+            <div class="roster-entry-arrow-wrap">
+              <span class="roster-entry-chevron">❯</span>
+            </div>
+          </div>
+
+        </div> <!-- /#admFoodOverviewView -->
+
+
+        <!-- ==================== VIEW D: DEDICATED HOSTELER SUBMISSION DETAILS PAGE (MATCHING IMAGE 1) ==================== -->
+        <div id="admRosterFullPageView" class="admin-roster-page-subview" style="display: none;">
+          <div class="roster-page-top-bar">
+            <div class="roster-breadcrumb-title">
+              <span class="breadcrumb-icon">👥</span>
+              <span class="breadcrumb-chevron">›</span>
+              <span class="breadcrumb-text">Hosteler Submission Details</span>
+            </div>
+            <button type="button" class="btn-back-meals" onclick="closeAdminRosterPage()">
+              ← Back to Food Overview
+            </button>
+          </div>
+
+          <!-- Hosteler Submissions List (Matching Image 1) -->
+          <div class="hosteler-submissions-list" id="admRosterSubmissionsList">
+            <!-- Populated dynamically by JS ONLY from fetched studentPortions -->
+          </div>
+        </div>
+
+
+        <!-- ==================== VIEW C: INDIVIDUAL HOSTELER DETAILS PAGE ==================== -->
+        <div id="admHostelerDetailView" class="admin-hosteler-detail-subpage" style="display: none;">
+          <div class="meal-subpage-header">
+            <button type="button" class="btn-back-meals" onclick="closeAdminHostelerDetail()">
+              ← Back to Hosteler Submissions
+            </button>
+            <span class="column-session-pill" id="admHostelerSubTimestamp">Submitted Today</span>
+          </div>
+
+          <!-- Hosteler Identity Header Card -->
+          <div class="hosteler-detail-hero-card">
+            <div class="hosteler-detail-avatar" id="admHostelerDetailAvatar">U</div>
+            <div style="flex: 1;">
+              <h2 class="hosteler-detail-name" id="admHostelerDetailName">Hosteler Name</h2>
+              <div class="hosteler-detail-meta" id="admHostelerDetailMeta">
+                <span>🏢 Block A</span> • <span>🚪 Room 203</span> • <span>📞 9876543210</span>
+              </div>
+            </div>
+            <span class="badge-active-pill">● Active Today</span>
+          </div>
+
+          <!-- 3 Meals Detailed Breakdown Grid for this individual hosteler -->
+          <div class="hosteler-meal-breakdown-grid">
+            <!-- Breakfast Requirements Card -->
+            <div class="hosteler-meal-spec-card">
+              <div class="hosteler-meal-spec-header">
+                <span class="hosteler-meal-spec-emoji">🌅</span>
+                <div>
+                  <h4>Breakfast Requirements</h4>
+                </div>
+              </div>
+              <div class="hosteler-meal-spec-body" id="admHostelerBreakfastList">
+                <!-- JS populated -->
+              </div>
+            </div>
+
+            <!-- Lunch Requirements Card -->
+            <div class="hosteler-meal-spec-card">
+              <div class="hosteler-meal-spec-header">
+                <span class="hosteler-meal-spec-emoji">☀️</span>
+                <div>
+                  <h4>Lunch Requirements</h4>
+                </div>
+              </div>
+              <div class="hosteler-meal-spec-body" id="admHostelerLunchList">
+                <!-- JS populated -->
+              </div>
+            </div>
+
+            <!-- Dinner Requirements Card -->
+            <div class="hosteler-meal-spec-card">
+              <div class="hosteler-meal-spec-header">
+                <span class="hosteler-meal-spec-emoji">🌙</span>
+                <div>
+                  <h4>Dinner Requirements (Chapatis)</h4>
+                </div>
+              </div>
+              <div class="hosteler-meal-spec-body" id="admHostelerDinnerList">
+                <!-- JS populated -->
+              </div>
+            </div>
+          </div>
+        </div> <!-- /#admHostelerDetailView -->
+
+
+        <!-- ==================== VIEW B: DEDICATED MEAL SUBPAGE ==================== -->
+        <div id="admFoodMealDetailView" class="admin-meal-subpage" style="display: none;">
+          
+          <div class="meal-subpage-header">
+            <button type="button" class="btn-back-meals" onclick="closeAdminMealDetail()">
+              ← Back to All Meals
+            </button>
+            <div style="text-align: right;">
+              <span class="column-session-pill" id="admDetailMealTiming" style="display: none;"></span>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 8px;">
+            <span style="font-size: 2.5rem;" id="admDetailMealEmoji">🌅</span>
+            <div>
+              <h2 style="font-size: 1.7rem; font-weight: 800; color: var(--brown-deep);" id="admDetailMealTitle">
+                Breakfast Food Management
+              </h2>
+              <p style="font-size: 0.88rem; color: var(--brown-muted);" id="admDetailMealSub">
+                Collective hosteler requirements &amp; requirement boxes for Breakfast
+              </p>
+            </div>
+          </div>
+
+          <!-- Specific Meal Menu Editor -->
+          <div style="background: #FFF8EE; border: 1.5px solid var(--amber-primary); border-radius: var(--radius-md); padding: 14px 18px; margin: 16px 0 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+              <strong style="font-size: 0.88rem; color: var(--brown-deep);">Today's Menu for this Meal:</strong>
+              <button type="button" class="btn-action-small" onclick="handleSaveCurrentDetailMenu()">
+                Update Menu
+              </button>
+            </div>
+            <input type="text" class="pill-input" id="admDetailMenuInput" placeholder="Enter menu items for this meal">
+          </div>
+
+          <!-- Live Collective Sum for this Meal -->
+          <div style="background: #FFFDF9; border: 1.5px solid var(--brown-border); border-radius: var(--radius-lg); padding: 16px 20px; margin-bottom: 20px;">
+            <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--brown-deep); margin-bottom: 8px;">
+              📊 Collective Hosteler Sum for this Meal
+            </h4>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;" id="admDetailMealStatsGrid">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Active Requirement Boxes Heading with '+ Add Food Boxes' on the right -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+            <div>
+              <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--brown-deep);">
+                📦 Active Requirement Boxes in User Section
+              </h4>
+              <p style="font-size: 0.82rem; color: var(--brown-muted);">
+                These boxes appear in the hosteller portal for students to add or subtract their requirement.
+              </p>
+            </div>
+            <!-- Button on the right side of the active requirement boxes -->
+            <button type="button" class="btn-add-food-box" onclick="openAddFoodBoxChooser()">
+              + Add Food Boxes
+            </button>
+          </div>
+
+          <!-- Uploaded Boxes Grid for this Meal -->
+          <div class="meal-uploaded-boxes-grid" id="admMealUploadedBoxesList">
+            <!-- Rendered by JS -->
+          </div>
+
+        </div> <!-- /#admFoodMealDetailView -->
+
+      </div>
+
+
+      <!-- --------------------------------------------------------------------
+           ADMIN TAB 2: STUDENT QUERIES & INLINE REPLIES
+           Direct reply box right below each student query
+           -------------------------------------------------------------------- -->
+      <div id="admSecQueries" class="admin-subpage" style="display: none;">
+        <div style="margin-bottom: 20px;">
+          <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--brown-deep);">
+            📬 Student Queries &amp; Grievances
+          </h3>
+          <p style="font-size: 0.86rem; color: var(--brown-muted); margin-top: 2px;">
+            Submitted by hostellers with block &amp; room details. Reply directly below each query card.
+          </p>
+        </div>
+
+        <!-- Queries Feed with Direct Inline Reply Box Below Each Query -->
+        <div id="admQueriesFeedList">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+
+      <!-- --------------------------------------------------------------------
+           ADMIN TAB 3: POST ANNOUNCEMENTS (ADMIN ONLY)
+           -------------------------------------------------------------------- -->
+      <div id="admSecAnnounce" class="admin-subpage" style="display: none;">
+        <div class="portion-stage-wrapper">
+          <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--brown-deep); margin-bottom: 4px;">
+            Post Official Announcement
+          </h3>
+          <p style="font-size: 0.85rem; color: var(--brown-muted); margin-bottom: 20px;">
+            Announcements posted here will appear directly in the hosteller announcement section with your name and timestamp.
+          </p>
+
+          <form id="formPostAnnouncement" onsubmit="handlePostAnnouncement(event)">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+              <div>
+                <label style="font-size: 0.82rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 6px;">Announcement Title</label>
+                <input type="text" class="pill-input" id="admAncTitle" placeholder="e.g. Water Supply Maintenance, Annual Sports Meet" required>
+              </div>
+
+              <div>
+                <label style="font-size: 0.82rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 6px;">Category Tag</label>
+                <select class="pill-input" id="admAncTag" style="cursor: pointer;">
+                  <option value="New Announcement">New Announcement</option>
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Cultural Fest">Cultural Fest</option>
+                  <option value="Important Reminder">Important Reminder</option>
+                  <option value="Sports Meet">Sports Meet</option>
+                </select>
+              </div>
+
+              <div>
+                <label style="font-size: 0.82rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 6px;">Admin Sender Name</label>
+                <input type="text" class="pill-input" id="admAncSender" value="Chief Warden Office" required>
+              </div>
+            </div>
+
+            <div style="margin-top: 14px;">
+              <label style="font-size: 0.82rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 6px;">Announcement Details</label>
+              <textarea id="admAncContent" style="width: 100%; min-height: 100px; border-radius: var(--radius-md); border: 1.5px solid var(--brown-border); padding: 12px 16px; font-family: var(--font-sans); font-size: 0.92rem; outline: none;" placeholder="Enter the complete announcement details, instructions, and timings..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-auth-submit" style="margin-top: 14px; max-width: 300px;">
+              📢 Publish Announcement
+            </button>
+          </form>
+
+          <h4 style="font-size: 1.1rem; font-weight: 800; color: var(--brown-deep); margin: 24px 0 12px;">
+            Published Announcements
+          </h4>
+          <div id="admPublishedAnnouncementsList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div> <!-- /.main-wrapper -->
+
+
+  <!-- ======================================================================
+       MODAL: FORGOT PASSWORD (GMAIL RECOVERY)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalForgotPassword">
+    <div class="modal-box">
+      <div class="modal-title-row">
+        <h3>🔑 Password Recovery</h3>
+        <button class="modal-close-x" onclick="closeForgotPasswordModal()">✕</button>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 16px;">
+        <span style="font-size: 2.8rem;">📧</span>
+        <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--brown-deep); margin-top: 6px;" id="forgotModalHeading">
+          Get Password on Gmail
+        </h4>
+        <p style="font-size: 0.84rem; color: var(--brown-muted); margin-top: 4px;">
+          Enter your registered Gmail address to recover your account password.
+        </p>
+      </div>
+
+      <form id="formForgotPassword" onsubmit="handleForgotPasswordSubmit(event)">
+        <input type="hidden" id="forgotTargetRole" value="student">
+
+        <div class="pill-input-group" style="margin-bottom: 16px;">
+          <span class="input-icon">✉️</span>
+          <input type="email" class="pill-input" id="forgotEmailInput" placeholder="Registered Gmail Address" required>
+        </div>
+
+        <button type="submit" class="btn-auth-submit" style="margin-top: 0;">
+          Send Password to My Gmail ➔
+        </button>
+      </form>
+
+      <!-- Recovery result container -->
+      <div id="forgotResultArea" style="display: none; margin-top: 16px; background: #FFF8EE; border: 1.5px solid var(--amber-primary); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+        <div style="font-size: 0.84rem; font-weight: 700; color: var(--amber-gold);">
+          📬 Password Dispatched to Gmail!
+        </div>
+        <div style="font-size: 0.88rem; color: var(--brown-deep); margin: 8px 0;" id="forgotResultEmailDisplay">
+          Delivered to: user@gmail.com
+        </div>
+        <div style="background: #FFF; border: 1px dashed var(--brown-border); border-radius: var(--radius-sm); padding: 8px 12px; display: inline-block; font-size: 1.15rem; font-weight: 800; color: var(--brown-deep);" id="forgotResultPassDisplay">
+          ••••••••
+        </div>
+        <div style="margin-top: 14px;">
+          <button type="button" class="btn-action-small" style="background: var(--amber-gradient); color: #FFF; border: none; padding: 8px 20px;" onclick="handleAutoFillRecoveredPassword()">
+            ✓ Auto-Fill Password &amp; Login
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       MODAL: ADMIN REPLY TO STUDENT QUERY
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalAdminReply">
+    <div class="modal-box">
+      <div class="modal-title-row">
+        <h3>Reply to Query</h3>
+        <button class="modal-close-x" onclick="closeAdminReplyModal()">✕</button>
+      </div>
+
+      <div id="modalReplyContext" style="background: #FFF8EE; border: 1px solid var(--brown-border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px; font-size: 0.86rem;">
+        <!-- Filled by JS -->
+      </div>
+
+      <form onsubmit="handleSendAdminReply(event)">
+        <input type="hidden" id="modalReplyQueryId">
+
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 6px;">
+            Update Status
+          </label>
+          <select class="pill-input" id="modalReplyStatus" style="cursor: pointer;">
+            <option value="In Progress">In Progress (Assigned / Team Dispatched)</option>
+            <option value="Resolved">Resolved (Completed)</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 6px;">
+            Admin Response Message
+          </label>
+          <textarea id="modalReplyText" style="width: 100%; min-height: 90px; border-radius: var(--radius-md); border: 1.5px solid var(--brown-border); padding: 12px; font-family: var(--font-sans); font-size: 0.92rem; outline: none;" placeholder="e.g. Electrician Mr. Murugan has been assigned and will visit Block A Room 203 at 3:00 PM." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-auth-submit">
+          Send Reply to Student ➔
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: USER / ADMIN PROFILE EDITOR
+       Matching Screenshot 2026-11-11 095531.png
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalProfile">
+    <div class="profile-modal-container">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <button type="button" class="modal-close-x" onclick="closeProfileModal()" title="Back">
+            ←
+          </button>
+          <div>
+            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--brown-deep);">Hostel Companion</h4>
+            <p style="font-size: 0.72rem; color: var(--amber-gold);">Your Hostel, Our Care</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-x" onclick="closeProfileModal()">✕</button>
+      </div>
+
+      <div class="profile-card-header">
+        <div class="profile-avatar-large" id="profAvatarEmoji">
+          👨‍🎓
+        </div>
+        <div>
+          <h3 class="profile-title-main">My Profile</h3>
+          <p class="profile-subtitle-hint">Tap a box to edit your details</p>
+        </div>
+      </div>
+
+      <div class="profile-divider"></div>
+
+      <form id="formEditProfile" onsubmit="handleSaveProfileChanges(event)">
+        <!-- Name -->
+        <div class="profile-field-group">
+          <label class="profile-field-label">Name</label>
+          <input type="text" class="profile-pill-input" id="profNameInput" placeholder="Name" required>
+        </div>
+
+        <!-- Email -->
+        <div class="profile-field-group">
+          <label class="profile-field-label">Email</label>
+          <input type="email" class="profile-pill-input" id="profEmailInput" placeholder="name@example.com" required>
+        </div>
+
+        <!-- Mobile Number -->
+        <div class="profile-field-group">
+          <label class="profile-field-label">Mobile Number</label>
+          <input type="tel" class="profile-pill-input" id="profPhoneInput" placeholder="9876543210" required>
+        </div>
+
+        <!-- Password -->
+        <div class="profile-field-group">
+          <label class="profile-field-label">Password</label>
+          <div class="profile-pass-row">
+            <input type="password" class="profile-pill-input" id="profPasswordDisplay" value="••••••••••" readonly style="flex: 1; cursor: pointer;" onclick="openPasswordChangeOTPFlow()">
+            <button type="button" class="btn-change-pass-trigger" onclick="openPasswordChangeOTPFlow()">
+              🔑 Change (OTP)
+            </button>
+          </div>
+        </div>
+
+        <!-- Block -->
+        <div class="profile-field-group">
+          <label class="profile-field-label">Block</label>
+          <input type="text" class="profile-pill-input" id="profBlockInput" placeholder="Block A" required>
+        </div>
+
+        <!-- Room Number -->
+        <div class="profile-field-group">
+          <label class="profile-field-label" id="profRoomLabel">Room Number</label>
+          <input type="text" class="profile-pill-input" id="profRoomInput" placeholder="203" required>
+        </div>
+
+        <button type="submit" class="btn-profile-save">
+          Save Changes
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       MODAL: MOBILE OTP FOR PASSWORD CHANGE
+       Sends 6-digit OTP to user's mobile phone number
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalPasswordOTP">
+    <div class="modal-box">
+      <div class="modal-title-row">
+        <h3>📱 Mobile OTP Verification</h3>
+        <button class="modal-close-x" onclick="closePasswordOTPModal()">✕</button>
+      </div>
+
+      <div style="text-align: center; margin-bottom: 14px;">
+        <span style="font-size: 2.6rem;">📲</span>
+        <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--brown-deep); margin-top: 4px;">
+          Verify Mobile Number
+        </h4>
+        <p style="font-size: 0.85rem; color: var(--brown-muted); margin-top: 2px;">
+          An OTP verification code was sent to your registered mobile:
+        </p>
+        <div style="font-size: 1.05rem; font-weight: 800; color: var(--amber-gold); margin-top: 4px;" id="otpTargetPhoneDisplay">
+          +91 98765 43210
+        </div>
+      </div>
+
+      <!-- Live simulated SMS notification box so testing is 100% instant and visible -->
+      <div class="otp-simulation-pill" id="otpSimulationBanner">
+        <span style="font-size: 1.4rem;">💬</span>
+        <div>
+          <div style="font-weight: 800; font-size: 0.82rem;">Incoming SMS from HOSTEL-CARE:</div>
+          <div style="font-size: 0.88rem; font-weight: 700;" id="otpSimulatedCodeText">
+            "Your OTP for Hostel Companion password update is: 123456"
+          </div>
+        </div>
+      </div>
+
+      <form id="formVerifyPasswordOTP" onsubmit="handleVerifyOTPAndChangePassword(event)">
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 6px; text-align: center;">
+            Enter 6-Digit OTP Code
+          </label>
+          <input type="text" class="pill-input otp-code-input" id="otpInputCode" maxlength="6" placeholder="••••••" required autocomplete="off">
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 4px;">
+            New Password
+          </label>
+          <input type="password" class="pill-input" id="otpNewPasswordInput" placeholder="Enter new secure password" required minlength="4">
+        </div>
+
+        <div style="margin-bottom: 18px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 4px;">
+            Confirm New Password
+          </label>
+          <input type="password" class="pill-input" id="otpConfirmPasswordInput" placeholder="Re-enter new password" required minlength="4">
+        </div>
+
+        <button type="submit" class="btn-auth-submit" style="margin-top: 0;">
+          Verify OTP &amp; Update Password ➔
+        </button>
+
+        <div style="text-align: center; margin-top: 12px;">
+          <button type="button" class="btn-forgot-pass" onclick="handleResendOTP()">
+            🔄 Resend OTP Code to Mobile
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       MODAL: CHOOSE FOOD BOX TYPE (TIFFIN vs MEAL)
+       Triggered by the '+ Add Food Boxes' button on right of active boxes
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalFoodBoxTypeChooser">
+    <div class="modal-box" style="max-width: 440px;">
+      <div class="modal-title-row">
+        <h3>🍱 Add Food Requirement Box</h3>
+        <button class="modal-close-x" onclick="closeBoxTypeChooserModal()">✕</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--brown-muted); margin-bottom: 18px;">
+        Select the type of food requirement box you want to add to this meal column:
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <button type="button" onclick="selectBoxTypeToCreate('tiffin')" style="border: 2px solid var(--amber-primary); background: #FFFDF9; border-radius: var(--radius-md); padding: 14px 18px; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; transition: all 0.2s;">
+          <span style="font-size: 2.2rem;">🫓</span>
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem; color: var(--brown-deep);">Tiffin Box (+ / − Counter)</div>
+            <div style="font-size: 0.82rem; color: var(--brown-muted); margin-top: 2px;">With plus or minus buttons to add or reduce quantity of Chapatis, Idlis, Puris, etc.</div>
+          </div>
+        </button>
+
+        <button type="button" onclick="selectBoxTypeToCreate('meal')" style="border: 2px solid var(--brown-border); background: #FFFDF9; border-radius: var(--radius-md); padding: 14px 18px; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer; transition: all 0.2s;">
+          <span style="font-size: 2.2rem;">🍱</span>
+          <div>
+            <div style="font-weight: 800; font-size: 1.05rem; color: var(--brown-deep);">Meal Portion Box (Portion / Choice)</div>
+            <div style="font-size: 0.82rem; color: var(--brown-muted); margin-top: 2px;">Rice portions (Small / Medium / Large) or item choices (Yes / No)</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       MODAL: TIFFIN BOX CREATOR (WITH QUANTITY + / - COUNTER)
+       Triggered by the '+ Add Food Boxes' button -> Tiffin
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalTiffinBoxCreator">
+    <div class="modal-box">
+      <div class="modal-title-row">
+        <h3>🫓 Add Tiffin Requirement Box</h3>
+        <button class="modal-close-x" onclick="closeBoxCreatorModal('tiffin')">✕</button>
+      </div>
+
+      <div style="background: #FFF8EE; border: 1px solid var(--amber-primary); border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px; font-size: 0.84rem; color: var(--brown-deep);">
+        This box allows hostelers to <strong>add (+) or reduce (-)</strong> quantity of chapatis, idlis, puris, etc. for the selected meal!
+      </div>
+
+      <form onsubmit="handleUploadTiffinBox(event)">
+        <!-- Meal Session Target -->
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 4px;">
+            Meal Category
+          </label>
+          <select class="pill-input" id="tiffinMealSession" style="cursor: pointer;">
+            <option value="morning">🌅 Breakfast</option>
+            <option value="afternoon">☀️ Lunch</option>
+            <option value="night">🌙 Dinner</option>
+          </select>
+        </div>
+
+        <!-- Food Item Name -->
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 4px;">
+            Food Item Name
+          </label>
+          <input type="text" class="pill-input" id="tiffinItemName" placeholder="e.g. Chapati, Idli, Poori, Vada, Parotta" required>
+        </div>
+
+        <!-- Quantity Adjuster (+ / -) in the creator -->
+        <div style="background: #FFFFFF; border: 1.5px solid var(--brown-border); border-radius: var(--radius-lg); padding: 16px; text-align: center; margin-bottom: 18px;">
+          <label style="font-size: 0.86rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 8px;">
+            Default Initial Quantity
+          </label>
+          <div style="display: flex; justify-content: center; align-items: center; gap: 16px;">
+            <button type="button" class="admin-col-adjust-btn" onclick="modifyTiffinCreatorQty(-1)" style="width: 44px; height: 44px; font-size: 1.5rem;">−</button>
+            <span style="font-size: 2rem; font-weight: 800; color: var(--brown-deep); min-width: 40px;" id="tiffinCreatorQtyDisplay">2</span>
+            <button type="button" class="admin-col-adjust-btn" onclick="modifyTiffinCreatorQty(1)" style="width: 44px; height: 44px; font-size: 1.5rem;">+</button>
+          </div>
+          <span style="font-size: 0.76rem; color: var(--brown-muted); margin-top: 6px; display: block;">
+            Hostelers can add or subtract quantity from this in their section.
+          </span>
+        </div>
+
+        <button type="submit" class="btn-auth-submit" style="margin-top: 0;">
+          🚀 Upload Box to User Section
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ======================================================================
+       MODAL: MEAL BOX CREATOR (SIZE / BINARY SELECTION)
+       Triggered by the bottom-left '+' button -> Meal
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalMealBoxCreator">
+    <div class="modal-box">
+      <div class="modal-title-row">
+        <h3>🍱 Add Meal Requirement Box</h3>
+        <button class="modal-close-x" onclick="closeBoxCreatorModal('meal')">✕</button>
+      </div>
+
+      <div style="background: #FFF8EE; border: 1px solid var(--amber-primary); border-radius: var(--radius-md); padding: 12px; margin-bottom: 16px; font-size: 0.84rem; color: var(--brown-deep);">
+        Create meal requirement boxes such as Rice portions (S / M / L) or choices (Yes / No) for the selected meal session.
+      </div>
+
+      <form onsubmit="handleUploadMealBox(event)">
+        <!-- Meal Session Target -->
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 4px;">
+            Meal Category
+          </label>
+          <select class="pill-input" id="mealBoxSession" style="cursor: pointer;">
+            <option value="morning">🌅 Breakfast</option>
+            <option value="afternoon" selected>☀️ Lunch</option>
+            <option value="night">🌙 Dinner</option>
+          </select>
+        </div>
+
+        <!-- Food Item Name -->
+        <div style="margin-bottom: 14px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 4px;">
+            Food Item Name
+          </label>
+          <input type="text" class="pill-input" id="mealBoxItemName" placeholder="e.g. Steamed Rice, Jeera Rice, Curd Rice, Payasam" required>
+        </div>
+
+        <!-- Meal Format -->
+        <div style="margin-bottom: 18px;">
+          <label style="font-size: 0.84rem; font-weight: 800; color: var(--brown-deep); display: block; margin-bottom: 4px;">
+            Selection Format
+          </label>
+          <select class="pill-input" id="mealBoxFormat" style="cursor: pointer;">
+            <option value="size">Size Selection (Small / Medium / Large)</option>
+            <option value="binary">Binary Choice (Yes / No)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-auth-submit" style="margin-top: 0;">
+          🚀 Upload Box to User Section
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: APP QR CODE & UNIVERSAL LOGIN (MOBILE & DESKTOP ACCESS)
+       Enables accessing today's app version on any mobile phone or desktop
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalAppQr">
+    <div class="modal-box app-qr-modal-box">
+      <div class="modal-title-row">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 1.35rem;">📷</span>
+          <h3 style="font-size: 1.22rem; font-weight: 800; color: var(--color-deep-green); margin: 0;">App QR &amp; Device Access</h3>
+        </div>
+        <button class="modal-close-x" onclick="closeQrModal()">✕</button>
+      </div>
+
+      <div style="margin: 6px 0 14px;">
+        <p style="font-size: 0.88rem; color: var(--color-main-text); line-height: 1.45; margin: 0;">
+          Scan this QR code with any smartphone camera or QR scanner to open and login to <strong>SRI SHAKTHI Hostel Campain</strong> on any mobile or desktop.
+        </p>
+      </div>
+
+      <!-- High-Resolution QR Code Box -->
+      <div class="app-qr-display-card">
+        <div class="qr-code-box">
+          <img id="appQrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=http://192.168.1.2:8080&margin=10" alt="App Login QR Code" onerror="handleQrImageFallback(this)">
+        </div>
+        <div style="font-size: 0.78rem; font-weight: 700; color: var(--color-primary-green); margin-top: 6px;">
+          ⚡ Live Today's Version • Universal Access
+        </div>
+      </div>
+
+      <!-- Direct Link Copy Box -->
+      <div style="text-align: left; margin: 12px 0 6px;">
+        <label style="font-size: 0.82rem; font-weight: 800; color: var(--color-deep-green);">App Login URL (Mobile &amp; Desktop):</label>
+      </div>
+      <div class="mobile-link-copy-box">
+        <span class="mobile-link-url" id="mobileLinkUrlText">http://192.168.1.2:8080</span>
+        <button type="button" class="btn-copy-link" onclick="handleCopyMobileLink()">📋 Copy Link</button>
+      </div>
+
+      <!-- Action Buttons Row -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
+        <a href="https://api.whatsapp.com/send?text=Open%20SRI%20SHAKTHI%20Hostel%20Campain%20on%20your%20device:%20http://192.168.1.2:8080" target="_blank" class="btn-action-small" id="btnWhatsappShareLink" style="background: #25D366; color: #FFF; border: none; padding: 10px 14px; font-size: 0.86rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: var(--radius-pill); font-weight: 700;">
+          <span>💬 WhatsApp</span>
+        </a>
+        <button type="button" class="btn-action-small" onclick="handleOpenCurrentUrl()" style="background: var(--color-primary-green); color: #FFF; border: none; padding: 10px 14px; font-size: 0.86rem; border-radius: var(--radius-pill); cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px;">
+          <span>🌐 Open App</span>
+        </button>
+      </div>
+
+      <!-- Universal Access Tip -->
+      <div class="qr-access-tip-box">
+        <span style="font-size: 1.2rem;">💡</span>
+        <div style="font-size: 0.8rem; line-height: 1.4; color: var(--color-main-text); text-align: left;">
+          <strong>No Limitations:</strong> Any mobile phone, tablet, or desktop connected to the hostel Wi-Fi/network can access this URL directly.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backward compatibility alias for modalMobileShare -->
+  <div id="modalMobileShare" style="display: none;"></div>
+
+  <!-- Floating Green Incoming Notification Banner -->
+  <div id="incomingNotifBanner" class="incoming-notif-banner" style="display: none;" onclick="handleIncomingNotifClick()">
+    <div class="incoming-notif-icon-circle">
+      <span id="incomingNotifIcon">🟢</span>
+    </div>
+    <div class="incoming-notif-content">
+      <div class="incoming-notif-tag" id="incomingNotifTag">NEW NOTIFICATION RECEIVED</div>
+      <div class="incoming-notif-title" id="incomingNotifTitle">Notification Title</div>
+      <div class="incoming-notif-desc" id="incomingNotifDesc">Notification message text...</div>
+    </div>
+    <button type="button" class="incoming-notif-close" onclick="event.stopPropagation(); closeIncomingNotifBanner()" title="Dismiss">✕</button>
+  </div>
+
+  <!-- Reusable Toast Notification in Green SIET Theme -->
+  <div class="toast-msg" id="toastBox">Notification Message</div>
+
+  <!-- Scripts -->
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
